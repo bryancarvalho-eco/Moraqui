@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moraqui – moradia para estudantes em São João del-Rei</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6FAFD;--fg:#0F2E44;--mut:#4A6578;--line:#D8E8F3;--card:#FFFFFF;--red:#1F6FA8;--sage:#1F7A4D;--hero:#A8DAF5;--on:#0F2E44;--lm:#0F2E44;--lq:#1F6FA8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1C27;--fg:#F6FAFD;--mut:#B7CBDA;--line:#25394A;--card:#152A39}}
+:root[data-theme="dark"]{--bg:#0E1C27;--fg:#F6FAFD;--mut:#B7CBDA;--line:#25394A;--card:#152A39}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.55 Nunito,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.top :focus-visible,.hero :focus-visible,footer :focus-visible{outline-color:var(--on)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{background:var(--hero);color:var(--on)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.logo{text-decoration:none;display:inline-block}
+.lt{font:800 2rem/1 Nunito,sans-serif;letter-spacing:-.5px}
+.lt b{color:var(--lm)}.lt i{font-style:normal;color:var(--lq)}
+.bar{display:flex;height:5px;border-radius:3px;overflow:hidden;margin-top:5px}
+.bar u{flex:59;background:var(--lm)}.bar u+u{flex:41;background:var(--lq)}
+nav{display:flex;align-items:center;gap:20px;font-weight:700}
+nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:999px;padding:.7rem 1.4rem;font:800 1rem Nunito,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.btn.w{background:#fff;color:var(--red)}
+.btn.g{background:var(--sage)}
+.btn.o{background:none;color:var(--fg);border:2px solid var(--line)}
+.hero{background:var(--hero);color:var(--on);padding:28px 0 56px}
+.hero h1{font:800 clamp(2.3rem,6vw,4.2rem)/1.05 Nunito,sans-serif;letter-spacing:-1px;margin:0 0 12px;max-width:14em}
+.sub{font-size:1.2rem;margin:0 0 28px;max-width:30em}
+.sb{background:var(--card);color:var(--fg);border-radius:20px;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end;max-width:880px}
+label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
+select,input,textarea{font:400 1rem Nunito,sans-serif;padding:.65rem .8rem;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);width:100%}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{background:transparent;color:var(--on);border:2px solid var(--on);border-radius:999px;padding:.45rem 1rem;font:700 .95rem Nunito,sans-serif;cursor:pointer}
+section.s{padding:48px 0}
+h2{font:800 1.7rem/1.2 Nunito,sans-serif;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.grid.gl{grid-template-columns:1fr}
+.gl .card{display:grid;grid-template-columns:240px 1fr}
+.gl .ph{aspect-ratio:auto;height:100%;min-height:150px}
+.gl .cb{align-self:center;padding:16px 56px 16px 20px}
+.tb{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.tb p{margin:0}
+.vw{display:flex;flex-wrap:wrap;gap:8px}
+.vb{border:2px solid var(--line);background:none;color:var(--fg);border-radius:999px;padding:.4rem .9rem;font:700 .9rem Nunito,sans-serif;cursor:pointer}
+.vb[aria-pressed="true"]{background:var(--red);color:#fff;border-color:var(--red)}
+.pins{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pin{display:flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:.4rem .7rem;font:700 .9rem Nunito,sans-serif;cursor:pointer}
+.pin b{background:var(--line);color:var(--fg);border-radius:999px;padding:0 .5rem;font-size:.8rem}
+.pin[aria-pressed="true"]{border-color:var(--red);background:var(--red);color:#fff}
+.pin[aria-pressed="true"] b{background:#fff;color:var(--red)}
+.mpn{margin:0 0 16px}
+@media(max-width:600px){.gl .card{grid-template-columns:120px 1fr}.gl .cb{padding:12px 52px 12px 14px}
+.grid:not(.gl){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid:not(.gl) .cb{padding:10px 12px 12px}
+.grid:not(.gl) .card h3{font-size:.95rem}
+.grid:not(.gl) .pr{font-size:1.1rem}
+.grid:not(.gl) .meta{font-size:.85rem}
+.grid:not(.gl) .fv{width:40px;height:40px;top:6px;right:6px}
+.grid:not(.gl) .tag{font-size:.7rem;left:6px;top:6px}}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card h3{font:800 1.05rem/1.3 Nunito,sans-serif;margin:0 0 4px}
+.card h3 a{text-decoration:none}.card h3 a::after{content:"";position:absolute;inset:0}
+.cb{padding:14px 16px 16px}.meta{margin:0;color:var(--mut);font-size:.92rem}
+.pr{font:800 1.3rem Nunito,sans-serif;margin:6px 0}.pr small{font-weight:600;font-size:.85rem;color:var(--mut)}
+.ph{position:relative;aspect-ratio:4/3;background:var(--line);display:grid;place-items:center;color:var(--mut)}
+.ph svg{width:36%}
+.tag{position:absolute;left:10px;top:10px;background:#0F2E44;color:#fff;font:700 .75rem Nunito,sans-serif;padding:.2rem .6rem;border-radius:999px}
+.fv{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer}
+.fv svg path{fill:none}.fv[aria-pressed="true"] svg path{fill:#D8453B}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--line);border-radius:16px;padding:20px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#F4B63F;color:#0F2E44;font-weight:800;margin-bottom:10px}
+.steps b{display:block;font-size:1.1rem}
+.band{background:var(--line);border-radius:20px;padding:32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.band h2{margin:0}
+.lay{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}
+.flt{display:grid;gap:14px;border:1px solid var(--line);border-radius:16px;padding:16px;position:sticky;top:12px}
+.flt summary{font-weight:800;cursor:pointer}
+.ck{display:flex;gap:10px;align-items:center;font-weight:600}.ck input{width:20px;height:20px}
+.dg{display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start}
+.gal{display:grid;grid-template-columns:2fr 1fr;gap:10px}.gal .ph{border-radius:16px}.gal .ph:first-child{grid-row:span 2;aspect-ratio:auto;min-height:260px}
+.box{border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px;position:sticky;top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:0 0 20px}
+.chips li{background:var(--line);border-radius:999px;padding:.3rem .9rem;font-weight:600;font-size:.92rem}
+.fm{display:grid;gap:16px;max-width:680px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+footer{background:var(--hero);color:var(--on);padding:32px 0;margin-top:24px}
+footer p{margin:12px 0 0;max-width:40em}
+.ct{display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0F2E44;color:#fff;border-radius:12px;padding:.8rem 1.2rem;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.on{opacity:1}
+@media(max-width:800px){.lay,.dg{grid-template-columns:1fr}.flt,.box{position:static}.hide-s{display:none}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="#home" aria-label="Moraqui, página inicial"><span class="lt"><b>mora</b><i>qui</i><b>.</b></span><span class="bar"><u></u><u></u></span></a>
+<nav><a href="#anuncios">Anúncios</a><a class="hide-s" href="#como">Como funciona</a><a class="btn w" href="#anunciar">Anunciar</a></nav>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">
+<a class="logo" href="#home" aria-label="Moraqui, página inicial"><span class="lt"><b>mora</b><i>qui</i><b>.</b></span><span class="bar"><u></u><u></u></span></a>
+<p>Moraqui é uma plataforma independente e não tem vínculo oficial com nenhuma instituição de ensino.</p>
+<p id="ct" class="ct"></p>
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const S=[
+{id:1,t:"Quarto individual perto do Centro",k:"Quarto",b:"Centro",p:550,v:1,m:1,c:0,pet:0,u:"Santo Antônio",d:"Quarto mobiliado em casa com mais dois moradores. Cozinha e área de serviço compartilhadas.",cm:["Cama e guarda-roupa","Wi-Fi","Máquina de lavar"],r:"Silêncio depois das 22h. Visitas combinadas antes."},
+{id:2,t:"República feminina com vaga aberta",k:"República",b:"Fábricas",p:420,v:1,m:1,c:1,pet:0,per:"Feminina",u:"Dom Bosco",d:"Casa com cinco moradoras, sala ampla e quintal. A vaga é em quarto duplo.",cm:["Wi-Fi","Quintal","Contas incluídas"],r:"Divisão de tarefas da casa. Sem festas durante a semana."},
+{id:3,t:"Kitnet para uma pessoa",k:"Kitnet",b:"Dom Bosco",p:700,v:1,m:0,c:0,pet:1,u:"Dom Bosco",d:"Kitnet com cozinha e banheiro próprios, em rua tranquila. Sem móveis.",cm:["Banheiro privativo","Cozinha própria"],r:"Aceita animais de pequeno porte."},
+{id:4,t:"República feminina, vaga em quarto individual",k:"República",b:"Matozinhos",p:480,v:2,m:0,c:0,pet:0,per:"Feminina",d:"Casa com sala, cozinha e quatro quartos. Valor por pessoa, sem contas.",cm:["Sala","Cozinha equipada","Área de serviço"],r:"Contrato de 12 meses."},
+{id:5,t:"República mista, vaga em quarto duplo",k:"República",b:"Tejuco",p:350,v:1,m:1,c:1,pet:0,per:"Mista",d:"República com oito moradores e convivência tranquila. Quarto duplo com armários individuais.",cm:["Wi-Fi","Contas incluídas","Sala de estudos"],r:"Reunião mensal da casa."},
+{id:6,t:"Quarto com banheiro privativo",k:"Quarto",b:"Fábricas",p:650,v:1,m:1,c:1,pet:0,u:"Dom Bosco",d:"Quarto com banheiro dentro, em casa de família. Café da manhã não incluso.",cm:["Banheiro privativo","Wi-Fi","Contas incluídas"],r:"Sem fumar dentro de casa."},
+{id:7,t:"Casa mobiliada para 3 estudantes",k:"República",b:"Centro",p:520,v:3,m:1,c:0,pet:1,per:"Mista",u:"Santo Antônio",d:"Três quartos com cama e armário, sala e cozinha completas. Valor por pessoa.",cm:["Mobiliado","Wi-Fi","Máquina de lavar"],r:"Aceita pets com combinação prévia."},
+{id:8,t:"República masculina, quartos individuais",k:"República",b:"Bonfim",p:480,v:2,m:0,c:1,pet:0,per:"Masculina",d:"Casa grande com quartos individuais, garagem e churrasqueira.",cm:["Garagem","Churrasqueira","Contas incluídas"],r:"Horário de silêncio combinado entre os moradores."}
+].map(a=>({...a,ex:1}));
+const $=s=>document.querySelector(s),app=$("#app");
+const CONTATO={insta:"moraqui.sjdr",whats:"",email:""};
+(function(){const l=[];if(CONTATO.insta)l.push(`<a href="https://instagram.com/${CONTATO.insta}" target="_blank" rel="noopener">Instagram: @${CONTATO.insta}</a>`);if(CONTATO.whats)l.push(`<a href="https://wa.me/55${CONTATO.whats.replace(/\D/g,"")}" target="_blank" rel="noopener">WhatsApp: ${CONTATO.whats}</a>`);if(CONTATO.email)l.push(`<a href="mailto:${CONTATO.email}">${CONTATO.email}</a>`);$("#ct").innerHTML=l.join("")})();
+const ls={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let fav=ls.get("mq-fav",[]),mine=ls.get("mq-mine",[]),view="",V=["grade","lista","mapa"].includes(ls.get("mq-v","grade"))?ls.get("mq-v","grade"):"grade";
+function gcls(){const g=$("#grid");if(g)g.className="grid "+(V==="lista"?"gl":"")}
+function sv(v){V=v;ls.set("mq-v",v);if(view==="home"&&v==="mapa"){nav("anuncios");return}document.querySelectorAll(".vb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));gcls();mp()}
+const PIN='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--card)"/></svg>';
+function mp(){const e=$("#mp");if(!e)return;if(V!=="mapa"){e.innerHTML="";return}
+const k=F.b;F.b="";const l=sel();F.b=k;const n=b=>l.filter(a=>a.b===b).length;
+e.innerHTML=`<div class="pins" role="group" aria-label="Bairros">${BAIRROS.map(b=>`<button class="pin" aria-pressed="${F.b===b}" onclick="pb('${b}')">${PIN}${b}<b>${n(b)}</b></button>`).join("")}</div>`+(F.b?`<p class="mpn"><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(F.b+", São João del-Rei, MG")}" target="_blank" rel="noopener">Ver ${F.b} no Google Maps</a></p>`:'<p class="meta mpn">Toque em um bairro para ver só as moradias dele e abrir a região no Google Maps.</p>')}
+function pb(b){F.b=F.b===b?"":b;const s=$("#fb");if(s)s.value=F.b;res()}
+const F0={k:"",b:"",p:"",v:"",m:0,c:0,pet:0,fav:0,per:"",o:"novos"};let F={...F0};
+const TIPOS=["Quarto","República","Kitnet"],PL={Quarto:"Quartos",República:"Repúblicas",Kitnet:"Kitnets"};
+const BAIRROS=["Bela Vista","Bonfim","Centro","Dom Bosco","Fábricas","Guarda-Mor","Matozinhos","São Caetano","Tejuco","Vila Marchetti"];
+const all=()=>mine.concat(S).sort((x,y)=>y.id-x.id);
+const money=n=>"R$ "+Number(n).toLocaleString("pt-BR");
+const opt=(l,v,ph)=>`<option value="">${ph}</option>`+l.map(x=>`<option${x===v?" selected":""}>${x}</option>`).join("");
+const HOUSE='<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 80V42L60 14l40 28v38z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M50 80V58a10 10 0 0 1 20 0v22" fill="currentColor"/></svg>';
+const HEART='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" stroke="#D8453B" stroke-width="2" stroke-linejoin="round"/></svg>';
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),3800)}
+function nav(h){if(location.hash.slice(1)===h)route();else location.hash=h}
+function tf(id){fav=fav.includes(id)?fav.filter(x=>x!==id):fav.concat(id);ls.set("mq-fav",fav);
+document.querySelectorAll(`.fv[data-id="${id}"]`).forEach(b=>b.setAttribute("aria-pressed",fav.includes(id)));
+document.querySelectorAll(`.ft[data-id="${id}"]`).forEach(b=>b.lastChild.textContent=fav.includes(id)?" Salvo nos favoritos":" Salvar nos favoritos");
+if(view==="list"&&F.fav)res()}
+const card=a=>`<article class="card"><div class="ph">${HOUSE}${a.ex?'<span class="tag">Exemplo</span>':'<span class="tag">Em análise</span>'}</div>
+<button class="fv" data-id="${a.id}" aria-pressed="${fav.includes(a.id)}" aria-label="Favoritar: ${a.t}" onclick="tf(${a.id})">${HEART}</button>
+<div class="cb"><h3><a href="#anuncio-${a.id}">${a.t}</a></h3><p class="meta">${a.k} em ${a.b}</p><p class="pr">${money(a.p)}<small>/mês</small></p>
+<p class="meta">${a.v} ${a.v>1?"vagas":"vaga"}${a.m?", mobiliado":""}${a.c?", contas incluídas":""}</p></div></article>`;
+function home(){view="home";const r=all().slice(0,4);
+app.innerHTML=`<section class="hero"><div class="wrap"><h1>Seu lugar em São João del-Rei, aqui.</h1><p class="sub">Quartos, repúblicas e kitnets para estudantes.</p>
+<form class="sb" onsubmit="return hs(event)"><label>Tipo<select name="k">${opt(TIPOS,"","Qualquer tipo")}</select></label><label>Bairro<select name="b">${opt(BAIRROS,"","Qualquer bairro")}</select></label>
+<label>Preço máximo (R$)<input name="p" type="number" min="0" step="50" placeholder="Ex.: 600"></label><button class="btn" type="submit">Buscar moradias</button></form>
+<div class="pills">${TIPOS.map(k=>`<button class="pill" onclick="go('${k}')">${PL[k]}</button>`).join("")}</div></div></section>
+<section class="s"><div class="wrap"><div class="tb"><h2 style="margin:0">Moradias recentes</h2><div class="vw" role="group" aria-label="Modo de visualização"><button class="vb" data-v="grade" aria-pressed="${V==="grade"}" onclick="sv('grade')">Grade</button><button class="vb" data-v="lista" aria-pressed="${V==="lista"}" onclick="sv('lista')">Lista</button><button class="vb" data-v="mapa" aria-pressed="${V==="mapa"}" onclick="sv('mapa')">Mapa</button></div></div><div id="grid" class="grid">${r.map(card).join("")}</div><p><a class="btn o" href="#anuncios">Ver todas as moradias</a></p></div></section>
+<section class="s" id="como"><div class="wrap"><h2>Como funciona</h2><ol class="steps"><li><b>Encontre</b>Escolha o tipo, o bairro e o valor que cabe no seu bolso, e veja o que combina com você.</li><li><b>Converse</b>Chame o anunciante pelo WhatsApp e tire suas dúvidas.</li><li><b>Visite e feche</b>Conheça o lugar antes de pagar qualquer valor.</li></ol></div></section>
+<section class="s"><div class="wrap"><h2>Antes de fechar, confira</h2><ul class="chips"><li>Visite o imóvel antes de pagar</li><li>Desconfie de preço baixo demais</li><li>Peça contrato por escrito</li><li>Combine valor, vencimento e regras da casa antes de se mudar</li><li>Guarde o comprovante de cada pagamento</li><li>Nunca envie dinheiro por Pix a quem não conhece</li></ul>
+<div class="band"><h2>Tem vaga ou imóvel para alugar?</h2><a class="btn" href="#anunciar">Anunciar de graça</a></div></div></section>`;gcls()}
+function hs(e){e.preventDefault();const f=e.target;F={...F0,k:f.k.value,b:f.b.value,p:f.p.value};nav("anuncios");return false}
+function go(k){F={...F0,k};nav("anuncios")}
+const sel=()=>all().filter(a=>(!F.k||a.k===F.k)&&(!F.b||a.b===F.b)&&(!F.p||a.p<=+F.p)&&(!F.v||a.v>=+F.v)&&(!F.m||a.m)&&(!F.c||a.c)&&(!F.pet||a.pet)&&(!F.fav||fav.includes(a.id))&&(!F.per||a.per===F.per)).sort((x,y)=>F.o==="preco"?x.p-y.p:y.id-x.id);
+function res(){const l=sel();$("#cnt").textContent=l.length+(l.length===1?" moradia encontrada":" moradias encontradas");
+$("#grid").innerHTML=l.length?l.map(card).join(""):'<div><p>Nenhuma moradia com esses filtros. Tente aumentar o preço máximo ou escolher outro bairro.</p><button class="btn o" onclick="clr()">Limpar filtros</button></div>';mp()}
+function sf(k,v){F[k]=v;res()}
+function clr(){F={...F0};list()}
+function list(){view="list";const ck=(k,t)=>`<label class="ck"><input type="checkbox" ${F[k]?"checked":""} onchange="sf('${k}',this.checked?1:0)">${t}</label>`;
+app.innerHTML=`<section class="s"><div class="wrap"><h2>Moradias em São João del-Rei</h2><div class="lay">
+<details class="flt" ${innerWidth>800?"open":""}><summary>Filtros</summary>
+<label>Tipo<select onchange="sf('k',this.value)">${opt(TIPOS,F.k,"Todos")}</select></label>
+<label>Bairro<select id="fb" onchange="sf('b',this.value)">${opt(BAIRROS,F.b,"Todos")}</select></label>
+<label>Preço máximo (R$)<input type="number" min="0" step="50" value="${F.p}" oninput="sf('p',this.value)"></label>
+<label>Vagas (mínimo)<select onchange="sf('v',this.value)">${["","1","2","3"].map(x=>`<option value="${x}"${x===F.v?" selected":""}>${x||"Qualquer"}</option>`).join("")}</select></label>
+<label>Perfil da república<select onchange="sf('per',this.value)">${opt(["Masculina","Feminina","Mista"],F.per,"Todos")}</select></label>
+${ck("m","Mobiliado")}${ck("c","Contas incluídas")}${ck("pet","Aceita pets")}${ck("fav","Só favoritos")}
+<label>Ordenar por<select onchange="sf('o',this.value)"><option value="novos"${F.o==="novos"?" selected":""}>Mais recentes</option><option value="preco"${F.o==="preco"?" selected":""}>Menor preço</option></select></label>
+<button class="btn o" onclick="clr()">Limpar filtros</button></details>
+<div><div class="tb"><p id="cnt" aria-live="polite"></p><div class="vw" role="group" aria-label="Modo de visualização"><button class="vb" data-v="grade" aria-pressed="${V==="grade"}" onclick="sv('grade')">Grade</button><button class="vb" data-v="lista" aria-pressed="${V==="lista"}" onclick="sv('lista')">Lista</button><button class="vb" data-v="mapa" aria-pressed="${V==="mapa"}" onclick="sv('mapa')">Mapa</button></div></div><div id="mp"></div><div id="grid" class="grid"></div></div></div></div></section>`;res();gcls()}
+function detail(id){view="detail";const a=all().find(x=>x.id===id);
+if(!a){app.innerHTML='<section class="s"><div class="wrap"><h2>Anúncio não encontrado</h2><p>Ele pode ter sido removido ou o endereço está incorreto.</p><a class="btn" href="#anuncios">Ver moradias</a></div></section>';return}
+const msg=encodeURIComponent(`Oi! Vi o anúncio “${a.t}” no Moraqui e tenho interesse. Ainda está disponível?`),w=a.w?"https://wa.me/55"+a.w.replace(/\D/g,"")+"?text="+msg:"https://wa.me/?text="+msg;
+const cm=(a.cm||[]).concat(a.m&&!(a.cm||[]).includes("Mobiliado")?["Mobiliado"]:[],a.pet?["Aceita pets"]:[]);
+app.innerHTML=`<section class="s"><div class="wrap"><p><a href="#anuncios">Voltar para as moradias</a></p><div class="dg"><div>
+<div class="gal"><div class="ph">${HOUSE}<span class="tag">${a.ex?"Exemplo":"Em análise"}</span></div><div class="ph">${HOUSE}</div><div class="ph">${HOUSE}</div></div>
+<h1 style="font:800 clamp(1.7rem,4vw,2.4rem)/1.15 Nunito,sans-serif;margin:24px 0 4px">${a.t}</h1><p class="meta">${a.k} em ${a.b}, São João del-Rei</p>
+<ul class="chips" style="margin-top:14px"><li>${a.v} ${a.v>1?"vagas":"vaga"}</li>${a.per?`<li>República ${a.per.toLowerCase()}</li>`:""}<li>${a.c?"Contas incluídas":"Contas à parte"}</li>${a.u?`<li>Campus mais próximo: ${a.u}</li>`:""}</ul>
+<h2>Sobre a moradia</h2><p>${a.d||"Sem descrição."}</p>
+${cm.length?`<h2>O que tem</h2><ul class="chips">${cm.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
+${a.r?`<h2>Regras da casa</h2><p>${a.r}</p>`:""}</div>
+<aside class="box"><p class="pr" style="margin:0">${money(a.p)}<small>/mês</small></p>
+<a class="btn g" href="${w}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+${a.ex?'<p class="meta">Anúncio de exemplo: o botão só abre o WhatsApp para testar a mensagem.</p>':""}
+<button class="btn o ft" data-id="${a.id}" onclick="tf(${a.id})">${HEART}<span> ${fav.includes(a.id)?"Salvo nos favoritos":"Salvar nos favoritos"}</span></button>
+<a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(a.b+", São João del-Rei, MG")}" target="_blank" rel="noopener">Ver bairro no mapa</a>
+<button class="btn o" onclick="sh()">Compartilhar</button>
+<button class="btn o" onclick="toast('Denúncia registrada. A equipe analisa cada caso.')">Denunciar anúncio</button>
+<p class="meta">Visite o imóvel antes de pagar qualquer valor.</p></aside></div></div></section>`}
+function sh(){const u=location.href;if(navigator.share){navigator.share({title:"Moraqui",url:u}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(()=>toast("Link copiado."),()=>toast("Não foi possível copiar o link."))}else toast("Copie o endereço na barra do navegador.")}
+function form(){view="form";
+app.innerHTML=`<section class="s"><div class="wrap"><h2>Anunciar uma moradia</h2><p class="meta" style="margin:0 0 20px;max-width:40em">Preencha os dados abaixo. Nesta demonstração, o anúncio fica salvo só neste aparelho e aparece como “Em análise”.</p>
+<form class="fm" onsubmit="return send(event)">
+<label>Título do anúncio<input name="t" required maxlength="80" placeholder="Ex.: Quarto mobiliado perto do Centro"></label>
+<div class="two"><label>Tipo<select name="k" required>${opt(TIPOS,"","Escolha")}</select></label><label>Bairro<select name="b" required>${opt(BAIRROS,"","Escolha")}</select></label></div>
+<div class="two"><label>Preço por mês (R$)<input name="p" type="number" min="0" required></label><label>Vagas disponíveis<input name="v" type="number" min="1" value="1" required></label></div>
+<label>Perfil da república (só para repúblicas)<select name="per">${opt(["Masculina","Feminina","Mista"],"","Não se aplica")}</select></label>
+<label>Descrição<textarea name="d" rows="4" required placeholder="Conte como é a casa, quantos moradores, o que está incluso."></textarea></label>
+<fieldset style="border:2px solid var(--line);border-radius:12px;display:grid;gap:10px"><legend style="font-weight:700">Comodidades</legend>
+<label class="ck"><input type="checkbox" name="m">Mobiliado</label><label class="ck"><input type="checkbox" name="c">Contas incluídas</label><label class="ck"><input type="checkbox" name="pet">Aceita pets</label><label class="ck"><input type="checkbox" name="wifi">Wi-Fi</label><label class="ck"><input type="checkbox" name="mq">Máquina de lavar</label></fieldset>
+<label>Regras da casa<textarea name="r" rows="3" placeholder="Ex.: silêncio após as 22h"></textarea></label>
+<label>WhatsApp para contato<input name="w" type="tel" required placeholder="(32) 90000-0000"></label>
+<button class="btn" type="submit">Enviar para análise</button></form></div></section>`}
+function send(e){e.preventDefault();const f=new FormData(e.target),g=n=>f.get(n),h=n=>f.has(n)?1:0;
+const a={id:Date.now(),t:g("t"),k:g("k"),b:g("b"),p:+g("p"),v:+g("v"),m:h("m"),c:h("c"),pet:h("pet"),per:g("k")==="República"?g("per"):"",d:g("d"),r:g("r"),w:g("w"),cm:[h("wifi")?"Wi-Fi":"",h("mq")?"Máquina de lavar":""].filter(Boolean)};
+mine.unshift(a);ls.set("mq-mine",mine);nav("anuncio-"+a.id);toast("Anúncio enviado para análise. Nesta demonstração ele fica só neste aparelho.");return false}
+function route(){const h=location.hash.slice(1)||"home";
+if(h.startsWith("anuncio-"))detail(+h.slice(8));else if(h==="anuncios")list();else if(h==="anunciar")form();else{home();if(h==="como"){$("#como").scrollIntoView();return}}
+window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
